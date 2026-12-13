@@ -1,0 +1,577 @@
+/* =========================================
+   Coffee Factory - Main Stylesheet
+   Clean, responsive, semantic CSS3
+   ========================================= */
+
+:root {
+  --color-dark: #2c1a11;
+  --color-primary: #4a2c1d;
+  --color-accent: #9e5422;
+  --color-accent-hover: #7f4118;
+  --color-bg: #faf6f1;
+  --color-surface: #ffffff;
+  --color-border: #e3d5c8;
+  --color-text: #231710;
+  --color-muted: #5c493e;
+  --font-heading: Georgia, "Times New Roman", serif;
+  --font-body: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  --radius: 10px;
+  --shadow: 0 4px 14px rgba(44, 26, 17, 0.08);
+  --max-width: 1120px;
+}
+
+/* Box Model Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.65;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+a:hover,
+a:focus-visible {
+  text-decoration: underline;
+}
+
+.container {
+  width: 92%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+/* =========================================
+   Header & Navigation
+   ========================================= */
+.site-header {
+  background-color: var(--color-dark);
+  color: #ffffff;
+  padding: 14px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.brand:hover {
+  text-decoration: none;
+}
+
+.brand-logo {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.menu-toggle {
+  display: none;
+  background-color: transparent;
+  color: #ffffff;
+  border: 2px solid #e6b17e;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.menu-toggle:focus-visible {
+  outline: 3px solid #e6b17e;
+  outline-offset: 2px;
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-link {
+  color: #f5ebe0;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  display: inline-block;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.nav-link.active {
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+/* =========================================
+   Main Content & Sections
+   ========================================= */
+main {
+  flex: 1;
+}
+
+.section {
+  padding: 56px 0;
+}
+
+.section-alt {
+  background-color: #f2e9df;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: 1.9rem;
+  color: var(--color-dark);
+  margin-bottom: 12px;
+}
+
+.section-subtitle {
+  color: var(--color-muted);
+  max-width: 680px;
+  margin-bottom: 32px;
+}
+
+/* =========================================
+   Hero Section (Home Page)
+   ========================================= */
+.hero {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  padding: 64px 0;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 36px;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #f7dfc8;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+  letter-spacing: 0.5px;
+}
+
+.hero h1 {
+  font-family: var(--font-heading);
+  font-size: 2.6rem;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.hero-text {
+  color: #f3e8dd;
+  font-size: 1.05rem;
+  margin-bottom: 26px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-image {
+  border-radius: var(--radius);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+  border: 3px solid rgba(255, 255, 255, 0.15);
+}
+
+/* =========================================
+   Page Banner (About & Contact Pages)
+   ========================================= */
+.page-banner {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  padding: 44px 0;
+}
+
+.page-banner h1 {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  margin-bottom: 8px;
+}
+
+.page-banner p {
+  color: #f3e8dd;
+  max-width: 650px;
+}
+
+/* =========================================
+   Buttons
+   ========================================= */
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.98rem;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  text-align: center;
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background-color: var(--color-accent-hover);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.btn-outline {
+  background-color: transparent;
+  border-color: #f3e8dd;
+  color: #ffffff;
+}
+
+.btn-outline:hover,
+.btn-outline:focus-visible {
+  background-color: #ffffff;
+  color: var(--color-dark);
+  text-decoration: none;
+}
+
+/* =========================================
+   Cards & Grids
+   ========================================= */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.card h3 {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  color: var(--color-dark);
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: var(--color-muted);
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.feature-image {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* =========================================
+   Lists & Tables (About & Home)
+   ========================================= */
+.feature-list {
+  list-style: disc;
+  padding-left: 22px;
+  margin-top: 16px;
+}
+
+.feature-list li {
+  margin-bottom: 10px;
+  color: var(--color-text);
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.info-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.info-table th,
+.info-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.info-table thead th {
+  background-color: var(--color-dark);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.info-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.info-table tbody tr:nth-child(even) {
+  background-color: #faf6f1;
+}
+
+/* =========================================
+   Contact Page Layout & Form
+   ========================================= */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.contact-details {
+  list-style: none;
+  margin-top: 16px;
+}
+
+.contact-details li {
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.contact-details li:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.contact-label {
+  display: block;
+  font-weight: 700;
+  color: var(--color-dark);
+  margin-bottom: 4px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  color: var(--color-dark);
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-text);
+  background-color: #ffffff;
+  border: 1px solid #c9b5a3;
+  border-radius: 6px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: 3px solid rgba(158, 84, 34, 0.25);
+  border-color: var(--color-accent);
+}
+
+.form-status {
+  margin-top: 14px;
+  font-weight: 600;
+  min-height: 24px;
+}
+
+.form-status.error {
+  color: #9b1c1c;
+}
+
+.form-status.success {
+  color: #166534;
+}
+
+/* =========================================
+   Footer
+   ========================================= */
+.site-footer {
+  background-color: var(--color-dark);
+  color: #e8ddd3;
+  padding: 36px 0 24px;
+  margin-top: auto;
+}
+
+.footer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.footer-title {
+  font-family: var(--font-heading);
+  color: #ffffff;
+  font-size: 1.15rem;
+  margin-bottom: 8px;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-links a {
+  color: #f3e8dd;
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+}
+
+.footer-copy {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #cbbba9;
+  margin-top: 18px;
+}
+
+/* =========================================
+   Responsive Media Queries (360px - 1200px)
+   ========================================= */
+@media (max-width: 900px) {
+  .hero-grid,
+  .two-col,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .header-inner {
+    flex-wrap: wrap;
+  }
+
+  .menu-toggle {
+    display: inline-block;
+  }
+
+  .main-nav {
+    width: 100%;
+    display: none;
+  }
+
+  .main-nav.nav-open {
+    display: block;
+    margin-top: 10px;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .nav-link {
+    display: block;
+    text-align: center;
+    background-color: rgba(255, 255, 255, 0.06);
+  }
+
+  .hero {
+    padding: 44px 0;
+  }
+
+  .hero h1 {
+    font-size: 1.95rem;
+  }
+
+  .page-banner h1 {
+    font-size: 1.75rem;
+  }
+
+  .section {
+    padding: 40px 0;
+  }
+
+  .section-title {
+    font-size: 1.55rem;
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+}
